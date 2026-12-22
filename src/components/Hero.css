@@ -55,6 +55,23 @@
   margin-left: 2px;
 }
 
+.hero-award {
+  display: inline-block;
+  margin-bottom: var(--space-md);
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+  border: 1px solid var(--bronze-light);
+  border-radius: var(--radius-full);
+  transition: background var(--timing-normal);
+}
+
+.hero-award:hover {
+  background: var(--pearl);
+}
+
 .hero-desc {
   font-size: 16px;
   color: var(--text-dim);

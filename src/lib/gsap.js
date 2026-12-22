@@ -5,7 +5,4 @@ import { useGSAP } from '@gsap/react'
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 gsap.defaults({ ease: 'power3.out', duration: 0.6 })
 
-export const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
 export { gsap, ScrollTrigger }

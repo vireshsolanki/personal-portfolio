@@ -27,27 +27,11 @@ test.describe('Portfolio UI', () => {
     await page.waitForTimeout(800)
 
     await expect(page.locator('#projects .section-title')).toBeVisible()
-    await expect(page.locator('.project-card')).toHaveCount(13)
+    await expect(page.locator('.project-card')).toHaveCount(4)
     await expect(page.locator('.project-image')).toHaveCount(0)
-
-    await page.locator('.filter-pill', { hasText: 'AI / Agents' }).click()
-    await expect(page.locator('.project-card')).toHaveCount(2)
-
-    await page.locator('.filter-pill', { hasText: 'All' }).click()
-    await expect(page.locator('.project-card')).toHaveCount(13)
 
     await page.locator('#skills').scrollIntoViewIfNeeded()
     await expect(page.locator('.certs-row .credly-badge-img')).toBeVisible()
     await expect(page.locator('.project-link', { hasText: 'Code' })).toHaveCount(0)
-  })
-
-  test('project cards use terminal chrome layout', async ({ page }) => {
-    await page.goto('/#projects')
-    await page.waitForLoadState('networkidle')
-    await page.waitForTimeout(600)
-
-    await expect(page.locator('.card-chrome').first()).toBeVisible()
-    await expect(page.locator('.project-content').first()).toBeVisible()
-    await expect(page.locator('.project-image')).toHaveCount(0)
   })
 })

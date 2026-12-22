@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
-import { skills, techStack, certifications } from '../data/portfolio'
+import { skills, techStack, certifications, awards } from '../data/portfolio'
 import { gsap } from '../lib/gsap'
 import CredlyBadge from './CredlyBadge'
 import './Skills.css'
@@ -72,6 +72,7 @@ const Skills = () => {
         </div>
 
         <div className="certs-row">
+          <h3 className="certs-title">Achievements</h3>
           {certifications.map((cert) => (
             <a
               key={cert.name}
@@ -91,6 +92,22 @@ const Skills = () => {
                 <span className="cert-inline-name">{cert.name}</span>
                 <span className="cert-inline-level">{cert.level}</span>
                 <span className="cert-inline-verify">Verify on Credly ↗</span>
+              </span>
+            </a>
+          ))}
+          {awards.map((award) => (
+            <a
+              key={award.name}
+              href={award.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cert-inline"
+            >
+              <span className="award-badge">{award.badge}</span>
+              <span className="cert-inline-copy">
+                <span className="cert-inline-name">{award.name}</span>
+                <span className="cert-inline-level">{award.detail}</span>
+                <span className="cert-inline-verify">{award.action} ↗</span>
               </span>
             </a>
           ))}

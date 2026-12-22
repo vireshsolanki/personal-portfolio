@@ -1,82 +1,55 @@
-import { useRef, useState, useMemo, useEffect } from 'react'
+import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
-import { projects, personalInfo } from '../data/portfolio'
-import { gsap, ScrollTrigger } from '../lib/gsap'
+import { projects, sideProjects, personalInfo } from '../data/portfolio'
+import { gsap } from '../lib/gsap'
 import './Projects.css'
 
-const FILTER_OPTIONS = [
-  { key: 'all', label: 'All' },
-  { key: 'product', label: 'Product' },
-  { key: 'architecture', label: 'Architecture' },
-  { key: 'ai', label: 'AI / Agents' },
-  { key: 'data', label: 'Data' },
-  { key: 'security', label: 'Security' },
-  { key: 'devops', label: 'DevOps' },
-]
+const ExternalLink = ({ url, children }) => (
+  <a href={url} target="_blank" rel="noopener noreferrer" className="project-link">
+    {children}
+  </a>
+)
+
+const TechList = ({ items }) => (
+  <div className="project-tech">
+    {items.map((tag) => (
+      <span key={tag} className="tech-tag">
+        {tag}
+      </span>
+    ))}
+  </div>
+)
 
 const Projects = () => {
   const sectionRef = useRef(null)
-  const headerRef = useRef(null)
-  const gridRef = useRef(null)
-  const [activeFilter, setActiveFilter] = useState('all')
-
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === 'all') return projects
-    return projects.filter((p) => p.type === activeFilter)
-  }, [activeFilter])
 
   useGSAP(
     () => {
-      const header = headerRef.current
-      const grid = gridRef.current
-      if (!header || !grid) return
-
       const mm = gsap.matchMedia()
-      const cards = gsap.utils.toArray('.project-card', grid)
+      const blocks = gsap.utils.toArray('.projects-reveal', sectionRef.current)
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from(header, {
-          autoAlpha: 0,
-          y: 20,
-          duration: 0.5,
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: header,
-            start: 'top 90%',
-            once: true,
-          },
-        })
-
-        gsap.from(cards, {
-          autoAlpha: 0,
-          y: 20,
-          duration: 0.5,
-          stagger: 0.06,
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: grid,
-            start: 'top 92%',
-            once: true,
-          },
+        blocks.forEach((block) => {
+          gsap.from(block, {
+            autoAlpha: 0,
+            y: 20,
+            duration: 0.5,
+            immediateRender: false,
+            scrollTrigger: { trigger: block, start: 'top 90%', once: true },
+          })
         })
       })
 
       mm.add('(prefers-reduced-motion: reduce)', () => {
-        gsap.set([header, ...cards], { autoAlpha: 1, y: 0 })
+        gsap.set(blocks, { autoAlpha: 1, y: 0 })
       })
-
-      return () => mm.revert()
     },
-    { scope: sectionRef, dependencies: [filteredProjects.length] }
+    { scope: sectionRef }
   )
-
-  useEffect(() => {
-    ScrollTrigger.refresh()
-  }, [filteredProjects.length])
 
   return (
     <section id="projects" className="projects" ref={sectionRef}>
-      <div className="projects-header" ref={headerRef}>
+      <div className="projects-header projects-reveal">
         <h2 className="section-title">Selected Work</h2>
         <a
           href={personalInfo.social.github}
@@ -88,67 +61,39 @@ const Projects = () => {
         </a>
       </div>
 
-      <div className="projects-filters">
-        {FILTER_OPTIONS.map(({ key, label }) => (
-          <button
-            key={key}
-            type="button"
-            className={`filter-pill ${activeFilter === key ? 'active' : ''}`}
-            onClick={() => setActiveFilter(key)}
-          >
-            {label}
-          </button>
+      <div className="projects-grid projects-reveal">
+        {projects.map((project) => (
+          <article key={project.title} className="project-card">
+            <h3 className="project-title">{project.title}</h3>
+            <p className="project-description">{project.description}</p>
+            <ul className="project-points">
+              {project.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            <TechList items={project.tech} />
+          </article>
         ))}
       </div>
 
-      <div className="projects-grid" ref={gridRef}>
-        {filteredProjects.map((project) => (
-          <article key={project.title} className="project-card">
-            <div className="project-content">
-              <div className="project-meta">
-                <span className="project-type-tag">{project.type}</span>
-                {project.personal && <span className="personal-marker">Personal Project</span>}
-                {project.featured && <span className="featured-marker">Featured</span>}
-              </div>
+      <p className="projects-cta projects-reveal">
+        Have a similar problem to solve? <a href="#contact" className="project-link">Let&apos;s talk</a>
+      </p>
 
-              <h3 className="project-title">{project.title}</h3>
-              <p className="project-description">{project.description}</p>
-
-              <div className="project-tech">
-                {project.tech.map((tag) => (
-                  <span key={tag} className="tech-tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {(project.link || project.repo) && (
-                <div className="project-actions">
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-link"
-                    >
-                      View live
-                    </a>
-                  )}
-                  {project.repo && (
-                    <a
-                      href={project.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-link project-link-secondary"
-                    >
-                      View source
-                    </a>
-                  )}
-                </div>
+      <div className="side-projects projects-reveal">
+        <h3 className="side-projects-title">More work &amp; skills</h3>
+        <ul>
+          {sideProjects.map((item) => (
+            <li key={item.title}>
+              {item.url ? (
+                <ExternalLink url={item.url}>{item.title}</ExternalLink>
+              ) : (
+                <span className="side-project-name">{item.title}</span>
               )}
-            </div>
-          </article>
-        ))}
+              <span className="tech-tag">{item.skills}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
