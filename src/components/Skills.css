@@ -112,6 +112,27 @@
   border-top: 1px solid var(--border);
 }
 
+.certs-title {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.award-badge {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--bronze-light);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
 .cert-inline {
   display: inline-flex;
   align-items: center;

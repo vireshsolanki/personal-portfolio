@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useGSAP } from '@gsap/react'
-import { personalInfo, certifications } from '../data/portfolio'
+import { personalInfo, certifications, awards } from '../data/portfolio'
 import { gsap } from '../lib/gsap'
 import CredlyBadge from './CredlyBadge'
 import './Hero.css'
@@ -9,6 +9,7 @@ const ROLES = [
   'Solutions Architect',
   'AWS Cloud Engineer',
   'DevOps Automation Engineer',
+  'Forward Deployed Engineer',
 ]
 
 const Hero = () => {
@@ -51,6 +52,7 @@ const Hero = () => {
         const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.65 } })
         tl.from('.hero-name', { autoAlpha: 0, y: 28 })
           .from('.hero-role-line', { autoAlpha: 0, y: 28 }, '-=0.35')
+          .from('.hero-award', { autoAlpha: 0, y: 28 }, '-=0.35')
           .from('.hero-desc', { autoAlpha: 0, y: 28 }, '-=0.35')
           .from('.hero-actions', { autoAlpha: 0, y: 28 }, '-=0.35')
           .from('.hero-photo-side', { autoAlpha: 0, y: 28 }, '-=0.35')
@@ -58,7 +60,7 @@ const Hero = () => {
 
       mm.add('(prefers-reduced-motion: reduce)', () => {
         gsap.set(
-          ['.hero-name', '.hero-role-line', '.hero-desc', '.hero-actions', '.hero-photo-side'],
+          ['.hero-name', '.hero-role-line', '.hero-award', '.hero-desc', '.hero-actions', '.hero-photo-side'],
           { autoAlpha: 1, y: 0 }
         )
       })
@@ -115,6 +117,10 @@ const Hero = () => {
             <span className="hero-role-typed">{displayed}</span>
             <span className="hero-cursor">|</span>
           </div>
+
+          <a className="hero-award" href={awards[0].url} target="_blank" rel="noopener noreferrer">
+            Top 250 · {awards[0].name} ↗
+          </a>
 
           <p className="hero-desc">{personalInfo.description}</p>
 
